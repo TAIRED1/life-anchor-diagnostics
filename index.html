@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Anchor Diagnostics — Fast, Accurate 24/7 Medical Diagnostics in Ogbomoso</title>
+  <meta name="description" content="Life Anchor Diagnostics in Sabo, Ogbomoso offers fast, accurate 24/7 medical laboratory and imaging services — malaria, full blood count, lipid profile, liver/kidney function, pelvic and obstetric ultrasound, pre-admission medicals for LAUTECH students. Walk-ins welcome. WhatsApp +234 703 181 3460." />
+  <meta name="keywords" content="medical diagnostics Ogbomoso, laboratory Ogbomoso, 24 hour lab Oyo State, malaria test, full blood count, ultrasound Ogbomoso, LAUTECH pre admission medical, Sabo Ogbomoso" />
+  <meta name="author" content="Life Anchor Diagnostics" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://life-anchor-diagnostics.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Life Anchor Diagnostics — Fast, Accurate 24/7 Medical Diagnostics in Ogbomoso" />
+  <meta property="og:description" content="24-hour medical diagnostic centre in Sabo, Ogbomoso. Blood tests, imaging, ultrasounds, full body checkups and student medicals. Walk-ins welcome. Book on WhatsApp." />
+  <meta property="og:url" content="https://life-anchor-diagnostics.vercel.app/" />
+  <meta property="og:locale" content="en_NG" />
+  <meta property="og:site_name" content="Life Anchor Diagnostics" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Life Anchor Diagnostics — Fast, Accurate 24/7 Medical Diagnostics in Ogbomoso" />
+  <meta name="twitter:description" content="24-hour medical diagnostic centre in Sabo, Ogbomoso. Blood tests, imaging, ultrasounds and student medicals. Book on WhatsApp." />
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#0B1F3A" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A',
+            teal: '#00B894',
+            'teal-dark': '#00997A',
+            slate: '#475569',
+            offwhite: '#F8FAFC'
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(11,31,58,0.12)',
+            glass: '0 8px 32px rgba(11,31,58,0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: #0B1F3A; }
+    .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Hero animated gradient background */
+    .hero-bg {
+      background: linear-gradient(120deg, #0B1F3A 0%, #0E2A4F 35%, #0F3B57 65%, #0B1F3A 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 14s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(40px);
+      opacity: 0.35;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #00B894; top: -80px; right: -60px; animation: float1 18s ease-in-out infinite; }
+    .orb-2 { width: 260px; height: 260px; background: #38BDF8; bottom: -60px; left: -40px; animation: float2 22s ease-in-out infinite; }
+    .orb-3 { width: 180px; height: 180px; background: #A78BFA; top: 40%; left: 30%; animation: float3 26s ease-in-out infinite; opacity: 0.25; }
+    @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px, 30px) scale(1.08); } }
+    @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px, -40px) scale(1.05); } }
+    @keyframes float3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20px, 20px) scale(1.1); } }
+
+    /* Medical particles */
+    .particle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: rgba(0,184,148,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleFloat linear infinite;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-120px) translateX(20px); opacity: 0; }
+    }
+
+    /* Status beacon pulse */
+    .beacon-dot {
+      position: relative;
+      display: inline-block;
+      width: 10px; height: 10px;
+      background: #00B894;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(0,184,148,0.6);
+      animation: beaconPulse 1.8s infinite;
+    }
+    @keyframes beaconPulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,184,148,0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(0,184,148,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,184,148,0); }
+    }
+    .beacon-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #00B894;
+      animation: ping 1.8s cubic-bezier(0,0,0.2,1) infinite;
+      opacity: 0.5;
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.05s; }
+    .reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.12s; }
+    .reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.19s; }
+    .reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.26s; }
+    .reveal-stagger.revealed > * { opacity: 1; transform: translateY(0); }
+
+    /* Glass */
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .glass-dark {
+      background: rgba(11,31,58,0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Service card hover */
+    .svc-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px -15px rgba(11,31,58,0.18);
+      border-color: #00B894;
+    }
+
+    /* Button shine */
+    .btn-primary {
+      background: linear-gradient(135deg, #00B894 0%, #00997A 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0,184,148,0.5); }
+
+    /* Floating WhatsApp CTA */
+    .wa-float {
+      animation: waBounce 2.4s ease-in-out infinite;
+    }
+    @keyframes waBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* Mobile drawer */
+    .drawer-enter { transition: transform 0.3s ease; }
+    .drawer-enter.closed { transform: translateX(100%); }
+
+    /* FAQ accordion */
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+    .faq-content.open { max-height: 400px; }
+
+    /* Step timeline */
+    .step-line { position: relative; }
+    .step-line::before {
+      content: ''; position: absolute; top: 28px; left: 28px; right: 28px; height: 2px;
+      background: linear-gradient(90deg, #00B894, #0B1F3A); opacity: 0.2;
+    }
+    @media (max-width: 768px) { .step-line::before { display: none; } }
+
+    /* Counter */
+    .counter-num { font-variant-numeric: tabular-nums; }
+
+    /* Floating status cards */
+    .float-card { animation: cardFloat 6s ease-in-out infinite; }
+    .float-card-2 { animation: cardFloat 7s ease-in-out infinite 1s; }
+    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    [x-cloak] { display: none !important; }
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+
+  <!-- JSON-LD MedicalClinic -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Life Anchor Diagnostics",
+    "description": "24-hour medical diagnostic centre in Sabo, Ogbomoso offering blood tests, imaging, ultrasounds, full body checkups and pre-admission medicals.",
+    "telephone": "+2347031813460",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sabo",
+      "addressLocality": "Ogbomoso",
+      "addressRegion": "Oyo State",
+      "addressCountry": "NG"
+    },
+    "openingHours": "Mo-Su 00:00-23:59",
+    "medicalSpecialty": "Diagnostic Laboratory",
+    "url": "https://life-anchor-diagnostics.vercel.app/"
+  }
+  </script>
+</head>
+<body class="font-body antialiased" x-data="app()" x-init="init()">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-2.5">
+          <span class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy text-white">
+            <i data-lucide="anchor" class="w-5 h-5"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-teal beacon-dot"></span>
+          </span>
+          <span class="font-heading font-bold text-navy text-lg leading-tight">Life Anchor<br class="hidden sm:block" /><span class="sm:hidden"> </span>Diagnostics</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#services" class="hover:text-navy transition">Services</a>
+          <a href="#how" class="hover:text-navy transition">How It Works</a>
+          <a href="#why" class="hover:text-navy transition">Why Us</a>
+          <a href="#booking" class="hover:text-navy transition">Book</a>
+          <a href="#faq" class="hover:text-navy transition">FAQ</a>
+        </nav>
+
+        <!-- Right: beacon + CTA -->
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-2 text-xs font-semibold text-teal">
+            <span class="beacon-dot"></span>
+            <span>OPEN 24 HOURS • SABO</span>
+          </div>
+          <a href="#booking" class="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full">Book a Test</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button @click="mobileOpen = true" class="md:hidden p-2 rounded-lg text-navy" aria-label="Open menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-[60]" style="display:none;">
+    <div x-show="mobileOpen" x-transition.opacity class="absolute inset-0 bg-navy/50" @click="mobileOpen = false"></div>
+    <aside x-show="mobileOpen" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="absolute right-0 top-0 h-full w-72 bg-white shadow-2xl p-6 transform">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-heading font-bold text-navy">Menu</span>
+        <button @click="mobileOpen = false" aria-label="Close menu"><i data-lucide="x" class="w-6 h-6 text-navy"></i></button>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold text-teal mb-6">
+        <span class="beacon-dot"></span>
+        <span>OPEN 24 HOURS • SABO</span>
+      </div>
+      <nav class="flex flex-col gap-4 text-base font-medium text-slate-700">
+        <a @click="mobileOpen=false" href="#services">Services</a>
+        <a @click="mobileOpen=false" href="#how">How It Works</a>
+        <a @click="mobileOpen=false" href="#why">Why Us</a>
+        <a @click="mobileOpen=false" href="#booking">Book a Test</a>
+        <a @click="mobileOpen=false" href="#faq">FAQ</a>
+        <a @click="mobileOpen=false" href="#location">Location</a>
+      </nav>
+      <a href="#booking" @click="mobileOpen=false" class="btn-primary block text-center text-white font-semibold px-5 py-3 rounded-full mt-8">Book a Test</a>
+    </aside>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg relative overflow-hidden text-white">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <!-- particles -->
+    <div class="absolute inset-0 pointer-events-none" id="particles"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pt-20 sm:pb-32">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-dark text-xs font-semibold mb-6 reveal">
+            <span class="beacon-dot"></span>
+            <span>OPEN 24 HOURS • SABO, OGBOMOSO</span>
+          </div>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight reveal">
+            Fast, Accurate <span class="text-teal">24/7 Medical Diagnostics</span> in Ogbomoso
+          </h1>
+          <p class="mt-5 text-lg text-slate-200 max-w-xl reveal">
+            From malaria and full blood count to pelvic ultrasound and LAUTECH pre-admission medicals — get reliable results, day or night. Walk-ins welcome. Home sample collection available on request.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3 reveal">
+            <a href="#booking" class="btn-primary text-white font-semibold px-6 py-3.5 rounded-full inline-flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i> Book a Test Online
+            </a>
+            <a href="https://wa.me/2347031813460?text=Hello%20Life%20Anchor%20Diagnostics%2C%20I%20would%20like%20to%20book%20a%20test." target="_blank" rel="noopener" class="glass text-white font-semibold px-6 py-3.5 rounded-full inline-flex items-center gap-2 hover:bg-white/20 transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Now
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-5 text-sm text-slate-300 reveal">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-teal"></i> Confidential results</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-teal"></i> Same-day turnaround</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="user-check" class="w-4 h-4 text-teal"></i> Qualified staff</span>
+          </div>
+        </div>
+
+        <!-- Floating status cards -->
+        <div class="relative h-[420px] hidden lg:block">
+          <div class="absolute top-4 right-8 glass-dark rounded-2xl p-4 w-56 float-card shadow-glass">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-teal/20 flex items-center justify-center text-teal"><i data-lucide="zap" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-white font-semibold text-sm">Same-Day Results</p>
+                <p class="text-slate-300 text-xs">Most routine tests</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-32 left-4 glass-dark rounded-2xl p-4 w-56 float-card-2 shadow-glass">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-sky-400/20 flex items-center justify-center text-sky-300"><i data-lucide="footprints" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-white font-semibold text-sm">Walk-Ins Welcome</p>
+                <p class="text-slate-300 text-xs">24 hours, every day</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute bottom-8 right-12 glass-dark rounded-2xl p-4 w-56 float-card shadow-glass">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-purple-400/20 flex items-center justify-center text-purple-300"><i data-lucide="shield" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-white font-semibold text-sm">100% Confidential</p>
+                <p class="text-slate-300 text-xs">Privacy-first handling</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute bottom-2 left-8 glass-dark rounded-2xl p-4 w-56 float-card-2 shadow-glass">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300"><i data-lucide="home" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-white font-semibold text-sm">Home Sample Collection</p>
+                <p class="text-slate-300 text-xs">On request</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+        <div class="glass-dark rounded-2xl p-5 text-center">
+          <p class="font-heading text-3xl font-extrabold text-teal counter-num" data-counter data-target="24" data-suffix="/7"></p>
+          <p class="text-slate-300 text-sm mt-1">Availability</p>
+        </div>
+        <div class="glass-dark rounded-2xl p-5 text-center">
+          <p class="font-heading text-3xl font-extrabold text-teal counter-num" data-counter data-prefix="<" data-target="2" data-suffix="h"></p>
+          <p class="text-slate-300 text-sm mt-1">Avg. Turnaround</p>
+        </div>
+        <div class="glass-dark rounded-2xl p-5 text-center">
+          <p class="font-heading text-3xl font-extrabold text-teal counter-num" data-counter data-target="99" data-suffix="%"></p>
+          <p class="text-slate-300 text-sm mt-1">Accuracy Rate</p>
+        </div>
+        <div class="glass-dark rounded-2xl p-5 text-center">
+          <p class="font-heading text-3xl font-extrabold text-teal counter-num" data-counter data-target="100" data-suffix="%"></p>
+          <p class="text-slate-300 text-sm mt-1">Confidential</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-teal font-semibold text-sm tracking-wide uppercase">Test Directory</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2">Interactive Services &amp; Test Directory</h2>
+        <p class="text-slate-600 mt-3">Filter by category, check turnaround times, and book any test in one click. Results you can trust.</p>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="mt-10 flex flex-wrap justify-center gap-2 reveal">
+        <template x-for="t in tabs" :key="t.key">
+          <button @click="activeTab = t.key"
+            :class="activeTab === t.key ? 'bg-navy text-white shadow-soft' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+            class="px-4 py-2.5 rounded-full text-sm font-semibold transition-all duration-200"
+            x-text="t.label"></button>
+        </template>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 reveal-stagger">
+        <template x-for="s in filteredServices()" :key="s.name">
+          <div class="svc-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white" :class="iconBg(s.category)">
+                <i :data-lucide="s.icon" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-semibold text-teal bg-teal/10 px-2.5 py-1 rounded-full" x-text="s.tat"></span>
+            </div>
+            <h3 class="font-heading font-bold text-navy mt-4 text-base" x-text="s.name"></h3>
+            <p class="text-slate-500 text-sm mt-1.5 flex-1" x-text="s.desc"></p>
+            <button @click="bookTest(s)" class="mt-4 w-full text-sm font-semibold text-navy border border-navy/20 hover:bg-navy hover:text-white rounded-xl py-2.5 transition flex items-center justify-center gap-2">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i> Book This Test
+            </button>
+          </div>
+        </template>
+      </div>
+
+      <p class="text-center text-slate-500 text-sm mt-8 reveal">Don't see your test? <a href="#booking" class="text-teal font-semibold hover:underline">Send an inquiry on WhatsApp</a> — we offer 150+ investigations.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-20 sm:py-24 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-teal font-semibold text-sm tracking-wide uppercase">Simple Process</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2">How It Works</h2>
+        <p class="text-slate-600 mt-3">Three easy steps from choosing a test to receiving accurate results.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-3 gap-8 step-line reveal-stagger">
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-navy text-white flex items-center justify-center font-heading font-bold text-xl shadow-soft">1</div>
+          <h3 class="font-heading font-bold text-navy text-xl mt-5">Choose Test</h3>
+          <p class="text-slate-600 mt-2">Browse the test directory and pick the investigation you need. Not sure? Chat with us on WhatsApp.</p>
+        </div>
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-teal text-white flex items-center justify-center font-heading font-bold text-xl shadow-soft">2</div>
+          <h3 class="font-heading font-bold text-navy text-xl mt-5">Book Slot / Walk In</h3>
+          <p class="text-slate-600 mt-2">Reserve a preferred date and time, or simply walk in any hour of the day. Home sample collection on request.</p>
+        </div>
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-navy text-white flex items-center justify-center font-heading font-bold text-xl shadow-soft">3</div>
+          <h3 class="font-heading font-bold text-navy text-xl mt-5">Receive Accurate Results</h3>
+          <p class="text-slate-600 mt-2">Get clear, confidential results within hours — with guidance on next steps from our team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section id="why" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="text-teal font-semibold text-sm tracking-wide uppercase">Trust &amp; Security</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2">Why Choose Life Anchor?</h2>
+          <p class="text-slate-600 mt-3">Built for accuracy, speed and confidentiality — so you can focus on your health.</p>
+          <ul class="mt-8 space-y-4">
+            <li class="flex gap-3">
+              <span class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i data-lucide="target" class="w-5 h-5"></i></span>
+              <div><p class="font-semibold text-navy">Accurate Results</p><p class="text-slate-500 text-sm">Quality-assured processes and trained laboratory scientists for dependable findings.</p></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i data-lucide="clock-4" class="w-5 h-5"></i></span>
+              <div><p class="font-semibold text-navy">24-Hour Emergency Readiness</p><p class="text-slate-500 text-sm">Open every hour of every day for urgent and routine investigations.</p></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i data-lucide="lock" class="w-5 h-5"></i></span>
+              <div><p class="font-semibold text-navy">Confidential Patient Handling</p><p class="text-slate-500 text-sm">Your results and personal data are handled with strict privacy at every step.</p></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i data-lucide="heart-pulse" class="w-5 h-5"></i></span>
+              <div><p class="font-semibold text-navy">Compassionate Care</p><p class="text-slate-500 text-sm">Clear communication on sample collection and expected result timelines.</p></div>
+            </li>
+          </ul>
+          <div class="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-teal/30 bg-teal/5 text-sm font-semibold text-teal">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            HTTPS/SSL Encrypted • Privacy First
+          </div>
+        </div>
+        <div class="reveal grid grid-cols-2 gap-4">
+          <div class="bg-offwhite rounded-2xl p-6">
+            <i data-lucide="flask-conical" class="w-8 h-8 text-teal"></i>
+            <p class="font-heading font-bold text-navy mt-3">Modern Lab</p>
+            <p class="text-slate-500 text-sm mt-1">Up-to-date equipment for accurate investigations.</p>
+          </div>
+          <div class="bg-offwhite rounded-2xl p-6">
+            <i data-lucide="scan" class="w-8 h-8 text-teal"></i>
+            <p class="font-heading font-bold text-navy mt-3">Imaging Suite</p>
+            <p class="text-slate-500 text-sm mt-1">Ultrasound and X-ray services on site.</p>
+          </div>
+          <div class="bg-offwhite rounded-2xl p-6">
+            <i data-lucide="users" class="w-8 h-8 text-teal"></i>
+            <p class="font-heading font-bold text-navy mt-3">Trained Staff</p>
+            <p class="text-slate-500 text-sm mt-1">Qualified scientists and sonographers.</p>
+          </div>
+          <div class="bg-offwhite rounded-2xl p-6">
+            <i data-lucide="file-check" class="w-8 h-8 text-teal"></i>
+            <p class="font-heading font-bold text-navy mt-3">Clear Reports</p>
+            <p class="text-slate-500 text-sm mt-1">Easy-to-read results with guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="py-20 sm:py-24 bg-offwhite">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center reveal">
+        <span class="text-teal font-semibold text-sm tracking-wide uppercase">Book Online</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-navy mt-2">Smart Appointment Booking</h2>
+        <p class="text-slate-600 mt-3">Fill the form — your details are sent straight to our WhatsApp for instant confirmation.</p>
+      </div>
+
+      <form @submit.prevent="submitForm()" class="mt-10 bg-white rounded-3xl shadow-soft p-6 sm:p-8 reveal" novalidate>
+        <!-- Honeypot -->
+        <div class="hidden" aria-hidden="true">
+          <label>Leave this field empty<input type="text" x-model="form.honeypot" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Patient Name</label>
+            <input type="text" x-model="form.name" required placeholder="Full name"
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+            <p x-show="errors.name" x-text="errors.name" class="text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Phone Number</label>
+            <input type="tel" x-model="form.phone" required placeholder="+234 8XX XXX XXXX"
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+            <p x-show="errors.phone" x-text="errors.phone" class="text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Test Category</label>
+            <select x-model="form.category" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal">
+              <option value="">Select category</option>
+              <option value="Blood Tests">Blood Tests</option>
+              <option value="Imaging & Ultrasound">Imaging &amp; Ultrasound</option>
+              <option value="Full Body Checkups">Full Body Checkups</option>
+              <option value="School/Pre-Employment Medicals">School/Pre-Employment Medicals</option>
+            </select>
+            <p x-show="errors.category" x-text="errors.category" class="text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Specific Test</label>
+            <input type="text" x-model="form.test" placeholder="e.g. Malaria Parasite Test"
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+            <p x-show="errors.test" x-text="errors.test" class="text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Preferred Date</label>
+            <input type="date" x-model="form.date" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+            <p x-show="errors.date" x-text="errors.date" class="text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1.5">Preferred Time</label>
+            <input type="time" x-model="form.time" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label class="block text-sm font-semibold text-navy mb-1.5">Visit Type</label>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border cursor-pointer transition" :class="form.type==='walkin' ? 'border-teal bg-teal/5' : 'border-slate-200'">
+              <input type="radio" value="walkin" x-model="form.type" class="accent-teal" /> Walk-in
+            </label>
+            <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border cursor-pointer transition" :class="form.type==='home' ? 'border-teal bg-teal/5' : 'border-slate-200'">
+              <input type="radio" value="home" x-model="form.type" class="accent-teal" /> Home Sample Inquiry
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary w-full mt-7 text-white font-semibold py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5"></i> Send Booking to WhatsApp
+        </button>
+        <p class="text-center text-slate-400 text-xs mt-3">By submitting, you agree to be contacted on WhatsApp regarding your booking.</p>
+
+        <div x-show="submitted" x-cloak class="mt-5 p-4 rounded-xl bg-teal/10 text-teal text-sm font-medium text-center">
+          Opening WhatsApp with your booking details…
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- LOCATION, HOURS & FAQ -->
+  <section id="location" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <!-- Location card -->
+      <div class="reveal">
+        <span class="text-teal font-semibold text-sm tracking-wide uppercase">Find Us</span>
+        <h2 class="font-heading text-3xl font-bold text-navy mt-2">Location &amp; Hours</h2>
+        <div class="mt-6 bg-offwhite rounded-2xl p-6 border border-slate-200">
+          <div class="flex gap-3">
+            <span class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+            <div>
+              <p class="font-semibold text-navy">Life Anchor Diagnostics</p>
+              <p class="text-slate-600 text-sm mt-1">Sabo, Ogbomoso, Oyo State, Nigeria</p>
+              <p class="text-slate-500 text-sm">Near Sabo roundabout area.</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <span class="w-11 h-11 rounded-xl bg-teal text-white flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+            <div>
+              <p class="font-semibold text-navy">Open 24 Hours</p>
+              <p class="text-slate-600 text-sm mt-1">Monday – Sunday, all day &amp; night. Walk-ins always welcome.</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <span class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></span>
+            <div>
+              <p class="font-semibold text-navy">Call / WhatsApp</p>
+              <a href="tel:+2347031813460" class="text-teal font-semibold text-sm hover:underline">+234 703 181 3460</a>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="tel:+2347031813460" class="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-4 h-4"></i> Call Now
+            </a>
+            <a href="https://wa.me/2347031813460" target="_blank" rel="noopener" class="border border-navy/20 text-navy text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 hover:bg-navy hover:text-white transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="reveal">
+        <span class="text-teal font-semibold text-sm tracking-wide uppercase">FAQ</span>
+        <h2 class="font-heading text-3xl font-bold text-navy mt-2">Frequently Asked Questions</h2>
+        <div class="mt-6 space-y-3">
+          <template x-for="(f, i) in faqs" :key="i">
+            <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+              <button @click="toggleFaq(i)" class="w-full flex items-center justify-between px-5 py-4 text-left">
+                <span class="font-semibold text-navy text-sm sm:text-base" x-text="f.q"></span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform" :class="openFaq===i ? 'rotate-180 text-teal' : ''"></i>
+              </button>
+              <div class="faq-content px-5" :class="openFaq===i ? 'open pb-4' : ''">
+                <p class="text-slate-600 text-sm" x-text="f.a"></p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center"><i data-lucide="anchor" class="w-5 h-5"></i></span>
+          <span class="font-heading font-bold text-white text-lg">Life Anchor Diagnostics</span>
+        </div>
+        <p class="text-sm mt-3 text-slate-400">Fast, accurate 24/7 medical diagnostics in Sabo, Ogbomoso, Oyo State.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-3">Quick Links</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#services" class="hover:text-teal">Services</a></li>
+          <li><a href="#how" class="hover:text-teal">How It Works</a></li>
+          <li><a href="#why" class="hover:text-teal">Why Us</a></li>
+          <li><a href="#booking" class="hover:text-teal">Book a Test</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-3">Contact</p>
+        <ul class="space-y-2 text-sm">
+          <li>Sabo, Ogbomoso, Oyo State</li>
+          <li><a href="tel:+2347031813460" class="hover:text-teal">+234 703 181 3460</a></li>
+          <li>Open 24 Hours, 7 Days</li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-3">Trust</p>
+        <ul class="space-y-2 text-sm">
+          <li>HTTPS/SSL Encrypted</li>
+          <li>Privacy First</li>
+          <li>Confidential Results</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p>© <span id="yr"></span> Life Anchor Diagnostics. Demo site.</p>
+      <p>Demo built by TAIRED — <a href="https://wa.me/2348102358068" target="_blank" rel="noopener" class="text-teal hover:underline">wa.me/2348102358068</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a href="https://wa.me/2347031813460?text=Hello%20Life%20Anchor%20Diagnostics%2C%20I%20need%20help%20with%20a%20test." target="_blank" rel="noopener" class="wa-float fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-110 transition" aria-label="WhatsApp">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <!-- APP SCRIPT -->
+  <script>
+    const tabs = [
+      { key: 'blood', label: 'Blood Tests' },
+      { key: 'imaging', label: 'Imaging & Ultrasound' },
+      { key: 'checkup', label: 'Full Body Checkups' },
+      { key: 'student', label: 'School / Pre-Employment Medicals' }
+    ];
+
+    const iconBg = (cat) => ({
+      blood: 'bg-rose-500',
+      imaging: 'bg-sky-500',
+      checkup: 'bg-teal',
+      student: 'bg-amber-500'
+    }[cat] || 'bg-navy');
+
+    const services = [
+      // Blood Tests
+      { name: 'Malaria Parasite (MP) Test', category: 'blood', icon: 'bug', desc: 'Rapid and microscopy malaria screening.', tat: '30 mins' },
+      { name: 'Widal Test (Typhoid)', category: 'blood', icon: 'thermometer', desc: 'Typhoid fever antibody screening.', tat: '1–2 hrs' },
+      { name: 'Full Blood Count (FBC/CBC)', category: 'blood', icon: 'droplets', desc: 'Complete blood cell analysis.', tat: '1 hr' },
+      { name: 'Lipid Profile', category: 'blood', icon: 'heart', desc: 'Cholesterol and triglyceride levels.', tat: '2 hrs' },
+      { name: 'Liver Function Test (LFT)', category: 'blood', icon: 'activity', desc: 'Liver enzymes and bilirubin.', tat: '2–4 hrs' },
+      { name: 'Kidney Function (U&E)', category: 'blood', icon: 'beaker', desc: 'Urea, creatinine and electrolytes.', tat: '2–4 hrs' },
+      { name: 'Blood Sugar (FBS/RBS)', category: 'blood', icon: 'gauge', desc: 'Fasting and random glucose.', tat: '15 mins' },
+      { name: 'HIV Screening', category: 'blood', icon: 'shield', desc: 'Confidential HIV antibody test.', tat: '30 mins' },
+      { name: 'Hepatitis B (HBsAg)', category: 'blood', icon: 'shield-check', desc: 'Hepatitis B surface antigen.', tat: '30 mins' },
+      { name: 'Pregnancy Test', category: 'blood', icon: 'baby', desc: 'Urine or blood hCG test.', tat: '15 mins' },
+      // Imaging
+      { name: 'Pelvic Ultrasound', category: 'imaging', icon: 'scan', desc: 'Pelvic organ imaging and report.', tat: 'Same day' },
+      { name: 'Obstetric Ultrasound', category: 'imaging', icon: 'baby', desc: 'Pregnancy scan and fetal check.', tat: 'Same day' },
+      { name: 'Abdominal Ultrasound', category: 'imaging', icon: 'scan-line', desc: 'Abdominal organ assessment.', tat: 'Same day' },
+      { name: 'Breast Ultrasound', category: 'imaging', icon: 'scan', desc: 'Breast tissue imaging.', tat: 'Same day' },
+      { name: 'Thyroid Ultrasound', category: 'imaging', icon: 'scan', desc: 'Thyroid gland imaging.', tat: 'Same day' },
+      { name: 'Prostate Ultrasound', category: 'imaging', icon: 'scan', desc: 'Prostate assessment scan.', tat: 'Same day' },
+      { name: 'Resting ECG', category: 'imaging', icon: 'heart-pulse', desc: 'Electrocardiogram tracing.', tat: '30 mins' },
+      { name: 'Chest X-Ray', category: 'imaging', icon: 'file-image', desc: 'Chest radiograph report.', tat: '1–2 hrs' },
+      // Checkups
+      { name: 'Basic Wellness Panel', category: 'checkup', icon: 'clipboard-check', desc: 'Core health screening bundle.', tat: 'Same day' },
+      { name: 'Executive Checkup (Male)', category: 'checkup', icon: 'user', desc: 'Comprehensive male health package.', tat: '1–2 days' },
+      { name: 'Executive Checkup (Female)', category: 'checkup', icon: 'user', desc: 'Comprehensive female health package.', tat: '1–2 days' },
+      { name: 'Diabetes Screening Package', category: 'checkup', icon: 'gauge', desc: 'Glucose and HbA1c panel.', tat: 'Same day' },
+      { name: 'Cardiac Risk Panel', category: 'checkup', icon: 'heart', desc: 'Lipid + cardiac markers.', tat: 'Same day' },
+      { name: 'Pre-Marital Screening', category: 'checkup', icon: 'users', desc: 'Genotype, blood group, HIV, HBsAg.', tat: 'Same day' },
+      // Student / Pre-employment
+      { name: 'LAUTECH Pre-Admission Medical', category: 'student', icon: 'graduation-cap', desc: 'Blood, urine, toxicology, chest X-ray.', tat: '1–2 days' },
+      { name: 'Pre-Employment Medical', category: 'student', icon: 'briefcase', desc: 'Fitness-for-work screening.', tat: '1–2 days' },
+      { name: 'Driver’s License Medical', category: 'student', icon: 'car', desc: 'Vision and general fitness check.', tat: 'Same day' },
+      { name: 'NYSC Medical Screening', category: 'student', icon: 'flag', desc: 'NYSC clearance investigations.', tat: '1–2 days' },
+      { name: 'Corporate Health Screening', category: 'student', icon: 'building-2', desc: 'Tailored packages for organisations.', tat: 'Custom' }
+    ];
+
+    const faqs = [
+      { q: 'Do you accept walk-ins?', a: 'Yes. We are open 24 hours every day and walk-ins are always welcome for all tests.' },
+      { q: 'How fast are results?', a: 'Most routine tests (malaria, blood sugar, pregnancy) are ready within 15–60 minutes. Imaging reports are usually same day.' },
+      { q: 'Do you handle LAUTECH student medicals?', a: 'Yes. We provide pre-admission medical screening including blood, urine, toxicology and chest X-ray for LAUTECH students.' },
+      { q: 'Do I need to fast before my test?', a: 'Some tests (lipid profile, fasting blood sugar) require 8–12 hours fasting. We advise you when you book.' },
+      { q: 'Is home sample collection available?', a: 'Yes, on request. Mention it in your booking and our team will arrange collection at your location.' },
+      { q: 'Are my results confidential?', a: 'Absolutely. Results are shared only with you, with strict privacy-first handling throughout.' }
+    ];
+
+    const catLabel = (k) => ({ blood: 'Blood Tests', imaging: 'Imaging & Ultrasound', checkup: 'Full Body Checkups', student: 'School/Pre-Employment Medicals' }[k] || k);
+
+    window.app = function () {
+      return {
+        mobileOpen: false,
+        activeTab: 'blood',
+        tabs, services, faqs,
+        iconBg, catLabel,
+        form: { name: '', phone: '', category: '', test: '', date: '', time: '', type: 'walkin', honeypot: '' },
+        errors: {},
+        submitted: false,
+        openFaq: null,
+        filteredServices() { return this.services.filter(s => s.category === this.activeTab); },
+        bookTest(s) {
+          this.form.test = s.name;
+          this.form.category = this.catLabel(s.category);
+          const el = document.getElementById('booking');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+        toggleFaq(i) { this.openFaq = this.openFaq === i ? null : i; },
+        validate() {
+          const e = {};
+          if (!this.form.name.trim()) e.name = 'Please enter your name.';
+          if (!this.form.phone.trim()) e.phone = 'Please enter your phone number.';
+          else if (this.form.phone.replace(/\D/g, '').length < 10) e.phone = 'Enter a valid phone number.';
+          if (!this.form.category) e.category = 'Please select a category.';
+          if (!this.form.test.trim()) e.test = 'Please enter the specific test.';
+          if (!this.form.date) e.date = 'Please choose a preferred date.';
+          if (this.form.honeypot) e.honeypot = 'Spam detected.';
+          this.errors = e;
+          return Object.keys(e).length === 0;
+        },
+        submitForm() {
+          if (!this.validate()) return;
+          if (this.form.honeypot) return;
+          const msg = `*New Test Booking — Life Anchor Diagnostics*\n\n` +
+            `Patient Name: ${this.form.name}\n` +
+            `Phone: ${this.form.phone}\n` +
+            `Test Category: ${this.form.category}\n` +
+            `Specific Test: ${this.form.test}\n` +
+            `Preferred Date: ${this.form.date}\n` +
+            `Preferred Time: ${this.form.time || 'Any'}\n` +
+            `Visit Type: ${this.form.type === 'home' ? 'Home Sample Inquiry' : 'Walk-in'}\n\n` +
+            `Please confirm my booking. Thank you.`;
+          const url = 'https://wa.me/2347031813460?text=' + encodeURIComponent(msg);
+          this.submitted = true;
+          window.open(url, '_blank', 'noopener');
+          setTimeout(() => { this.submitted = false; }, 3000);
+        },
+        init() { }
+      };
+    };
+
+    // Year
+    document.addEventListener('DOMContentLoaded', () => {
+      const y = document.getElementById('yr');
+      if (y) y.textContent = new Date().getFullYear();
+      // lucide icons
+      if (window.lucide) lucide.createIcons();
+      // particles
+      const box = document.getElementById('particles');
+      if (box) {
+        for (let i = 0; i < 18; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = Math.random() * 100 + '%';
+          p.style.animationDuration = (6 + Math.random() * 8) + 's';
+          p.style.animationDelay = (Math.random() * 6) + 's';
+          box.appendChild(p);
+        }
+      }
+      // Re-run lucide after Alpine renders templates
+      setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 300);
+      setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 1000);
+    });
+
+    // Scroll reveal + counters
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObserver.observe(el));
+
+    // Counter animation
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (el.dataset.done) return;
+        el.dataset.done = '1';
+        const target = parseInt(el.dataset.target, 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = prefix + Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+    // Re-run lucide when Alpine mutates DOM (filter tabs)
+    const lucideRerun = () => { if (window.lucide) lucide.createIcons(); };
+    const mo = new MutationObserver(lucideRerun);
+    document.addEventListener('alpine:initialized', () => {
+      mo.observe(document.body, { childList: true, subtree: true });
+    });
+  </script>
+  <style>
+    [x-cloak] { display: none !important; }
+  </style>
+</body>
+</html>
